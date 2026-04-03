@@ -76,7 +76,6 @@ async function runSql(sql: string): Promise<QueryResult> {
   const columns = fields.map((f) => f.name)
   const numRows = result.numRows
 
-  // Materialise rows column-by-column — faster than row.toJSON() per row.
   const colVectors = fields.map((f) => result.getChild(f.name))
   const limit = Math.min(numRows, ROW_LIMIT + 1)
   const rows: Record<string, unknown>[] = []
